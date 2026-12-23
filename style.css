@@ -209,6 +209,37 @@ a { color: inherit; }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bars::before { transform: rotate(-90deg); }
 
 /* --------------------------------------------------------------------------
+   Motion graphics drawn by motion.js
+   -------------------------------------------------------------------------- */
+
+main { position: relative; }
+.terrain { position: absolute; display: block; pointer-events: none; opacity: 0; transition: opacity 1.6s ease; }
+.terrain.is-ready { opacity: 1; }
+.terrain[hidden] { display: none; }
+.terrain-hero {
+  z-index: -1;
+  top: calc(-1 * var(--nav-h)); left: 0;
+  width: 100%; height: 100svh;
+  -webkit-mask-image: linear-gradient(#000 45%, rgba(0, 0, 0, 0.45) 66%, transparent);
+  mask-image: linear-gradient(#000 45%, rgba(0, 0, 0, 0.45) 66%, transparent);
+}
+.contact-inner > .terrain-contact {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  -webkit-mask-image: linear-gradient(100deg, rgba(0, 0, 0, 0.35) 25%, #000 75%);
+  mask-image: linear-gradient(100deg, rgba(0, 0, 0, 0.35) 25%, #000 75%);
+}
+
+.disc-vector { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.portrait-disc.is-vector { background: none; }
+.disc-shape { fill: url(#disc-fill); }
+.disc-outline { fill: none; stroke: var(--teal); stroke-width: 1.25; vector-effect: non-scaling-stroke; }
+.disc-bar { stroke: var(--saffron); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.disc-grip { fill: var(--saffron); }
+.disc-box { fill: #fff; stroke: var(--teal); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+
+/* --------------------------------------------------------------------------
    Hero — the name is set as a poster, with the portrait standing in front.
    -------------------------------------------------------------------------- */
 
@@ -424,6 +455,13 @@ a { color: inherit; }
   transform: translateY(-0.1em);
 }
 
+/* Film: film.js draws it, and scrolling through this tall block plays it */
+.film { position: relative; height: calc(100vh + 380vh); height: calc(100lvh + 380svh); }
+.film-canvas { position: sticky; top: 0; display: block; width: 100%; height: 100vh; height: 100lvh; }
+.film.is-still { height: auto; }
+.film.is-still .film-canvas { position: static; height: min(100svh, 44rem); }
+.film[hidden], .no-js .film { display: none; }
+
 /* Work */
 .work-section .section-heading {
   grid-column: 1 / -1;
@@ -471,6 +509,22 @@ a { color: inherit; }
   transform: translate(-50%, -50%);
   transition: opacity 0.6s ease, transform 0.8s var(--ease-out);
 }
+.zoviq-code {
+  position: absolute;
+  inset: 11% 9% 22%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.zoviq-code span { display: flex; gap: 2%; }
+.zoviq-code i {
+  height: 0.4rem;
+  border-radius: 1rem;
+  background: var(--mint);
+  opacity: 0.17;
+  transform-origin: left;
+}
+.zoviq-code i:nth-child(3n + 1) { background: var(--saffron); opacity: 0.3; }
 .zoviq-mark {
   position: relative;
   font-family: var(--display);
@@ -509,15 +563,10 @@ a { color: inherit; }
 .zoviq-visual:focus-visible { outline-offset: 4px; border-radius: 1.25rem; }
 
 .brand-visual { background: #dccaa8; color: var(--ink); }
-.brand-orbit {
-  position: absolute;
-  width: 62%;
-  aspect-ratio: 1;
-  border: 1px solid rgba(24, 37, 35, 0.35);
-  border-radius: 50%;
-  transform: rotate(-35deg) scaleY(0.46);
-}
-.brand-orbit-two { width: 84%; transform: rotate(30deg) scaleY(0.4); }
+.brand-orbits { position: absolute; width: 100%; aspect-ratio: 1; overflow: visible; }
+.brand-orbits ellipse { fill: none; stroke: rgba(24, 37, 35, 0.35); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.brand-moon { fill: var(--teal); offset-path: path("M62 0A62 28.5 0 1 1 -62 0A62 28.5 0 1 1 62 0Z"); }
+.brand-moon-two { fill: #b4552d; offset-path: path("M84 0A84 33.6 0 1 1 -84 0A84 33.6 0 1 1 84 0Z"); }
 .brand-word {
   position: relative;
   font-family: var(--display);
@@ -569,8 +618,30 @@ a { color: inherit; }
 .skill-row li { color: var(--ink-soft); }
 
 /* Journey */
-.timeline { grid-column: 5 / -1; border-bottom: 1px solid var(--line); }
+.timeline { grid-column: 5 / -1; position: relative; padding-left: clamp(1.75rem, 3vw, 2.5rem); }
+.timeline::before,
+.timeline::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 0.3125rem;
+  width: 1px;
+  background: var(--line);
+}
+.timeline::after { width: 2px; margin-left: -0.5px; background: linear-gradient(var(--saffron), var(--teal) 30%); transform-origin: top; scale: 1 var(--rail, 1); }
+.timeline li::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 2.05rem;
+  left: calc(-1 * clamp(1.75rem, 3vw, 2.5rem));
+  width: 0.6875rem; height: 0.6875rem;
+  border: 2px solid var(--teal);
+  border-radius: 50%;
+  background: var(--paper);
+}
+.timeline li.is-current::after { border-color: var(--saffron); background: var(--saffron); }
 .timeline li {
+  position: relative;
   display: grid;
   grid-template-columns: 11rem minmax(0, 1fr) auto;
   gap: 1.5rem;
@@ -587,12 +658,6 @@ a { color: inherit; }
   font-variant-numeric: tabular-nums;
 }
 .timeline .is-current time { color: var(--ink); font-weight: 600; }
-.timeline .is-current time::before {
-  content: "";
-  width: 0.5rem; height: 0.5rem;
-  border-radius: 50%;
-  background: var(--saffron);
-}
 .timeline h3 {
   font-family: var(--display);
   font-size: var(--step-1);
@@ -703,6 +768,15 @@ a { color: inherit; }
   font-size: var(--step--1);
 }
 .site-footer a { text-decoration: none; }
+.motion-toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.motion-toggle:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.25em; }
 .site-footer a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.25em; }
 
 /* --------------------------------------------------------------------------
@@ -745,11 +819,11 @@ a { color: inherit; }
 
   /* Hero depth: scroll and pointer move the layers at different speeds */
   .motion .hero-name {
-    translate: calc(var(--hx, 0) * -14px) calc(var(--hp, 0) * 38vh + var(--hy, 0) * -8px);
-    opacity: calc(1 - var(--hp, 0) * 0.9);
+    translate: calc(var(--hx, 0) * -14px) calc(var(--hp, 0) * 14vh + var(--hy, 0) * -8px);
+    opacity: calc(1 - var(--hp, 0) * 1.7);
   }
-  .motion .hero-portrait { translate: calc(var(--hx, 0) * 10px) calc(var(--hp, 0) * -6vh); }
-  .motion .portrait-disc { scale: calc(1 + var(--hp, 0) * 0.35); translate: calc(var(--hx, 0) * 18px) calc(var(--hy, 0) * 12px); }
+  .motion .hero-portrait { translate: calc(var(--hx, 0) * 10px) 0; }
+  .motion .portrait-disc { scale: calc(1 + var(--hp, 0) * 0.08); translate: calc(var(--hx, 0) * 18px) calc(var(--hy, 0) * 12px); }
   .motion .hero-copy,
   .motion .hero-facts { translate: 0 calc(var(--hp, 0) * -4vh); }
 
@@ -810,9 +884,47 @@ a { color: inherit; }
   /* Magnetic controls */
   .motion .magnetic { translate: var(--tx, 0) var(--ty, 0); transition-property: background-color, border-color, color, transform, translate; transition-duration: 0.35s; transition-timing-function: var(--ease-out); }
 
-  /* Timeline marker for the current course */
-  .timeline .is-current time::before { animation: pulse 2.4s ease-in-out infinite; }
+  /* Timeline markers fill as the rail reaches them */
+  .timeline li::after { transition: background-color 0.4s ease, border-color 0.4s ease, scale 0.6s var(--ease-out); }
+  .motion .timeline li:not(.is-passed)::after { border-color: var(--line-strong); background: var(--paper); scale: 0.7; }
+  .timeline .is-current.is-passed::after { animation: pulse 2.4s ease-in-out infinite; }
 
+  /* Hero name: --w is how close the pointer is to each letter */
+  .motion .hero-name .ch { font-weight: calc(750 - var(--w, 0) * 330); translate: 0 calc(var(--w, 0) * -0.035em); }
+
+  /* Portrait disc: outline draws, then anchors and handles extend */
+  .disc-anchor { animation: handle 0.9s var(--ease-out) calc(1.15s + var(--i) * 0.09s) both; }
+  .disc-outline { animation: fade-in 0.8s ease 1s both; }
+  .hero.is-reset .disc-anchor,
+  .hero.is-reset .disc-outline { animation: none; opacity: 0; }
+
+  /* Toolkit items cascade after their row arrives */
+  .motion .skill-row li {
+    opacity: 0;
+    translate: 0 0.9rem;
+    transition: opacity 0.6s ease, translate 0.8s var(--ease-out), color 0.2s ease;
+    transition-delay: calc(var(--d, 0) * 80ms + var(--i, 0) * 45ms + 120ms);
+  }
+  .motion .skill-row.in li { opacity: 1; translate: 0 0; }
+
+  /* Zoviq: tokens are written in, held, then cleared */
+  .zoviq-code i { animation: write 11s var(--ease-out) calc(var(--i) * 0.13s) infinite both; }
+  .brand-moon { animation: travel 9s linear infinite; }
+  .brand-moon-two { animation-duration: 14s; animation-direction: reverse; }
+
+  /* Footer pause control: stops the looping pieces, never the entrances */
+  .motion-paused .availability-dot::after,
+  .motion-paused .brand-orbit,
+  .motion-paused .brand-moon,
+  .motion-paused .zoviq-code i,
+  .motion-paused .zoviq-glow,
+  .motion-paused .contact-inner::before,
+  .motion-paused .timeline li::after { animation-play-state: paused; }
+
+  @keyframes handle { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: none; } }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes travel { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+  @keyframes write { 0% { transform: scaleX(0); } 6%, 72% { transform: scaleX(1); transform-origin: left; } 73% { transform: scaleX(1); transform-origin: right; } 79%, 100% { transform: scaleX(0); transform-origin: right; } }
   @keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
   @keyframes lift { from { opacity: 0; transform: translateY(60px) scale(0.97); } to { opacity: 1; transform: none; } }
   @keyframes disc { from { opacity: 0; transform: translateX(-50%) scale(0.6); } to { opacity: 1; transform: translateX(-50%) scale(1); } }

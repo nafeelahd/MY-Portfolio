@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/nafeel-portrait-watch.webp">
   <title>Nafeel Ahamed — Software Engineer</title>
-  <meta name="claude:search" content="A personal developer portfolio site for a software engineering student. Visitors read an about section, browse selected projects, a skills toolkit and an education timeline, and find contact links. It has a poster-style hero with a large name headline and a cut-out portrait on a mint disc, with deep green and saffron accents and smooth scroll animations.">
+  <meta name="claude:search" content="A personal developer portfolio site for a software engineering student. Visitors read an about section, browse selected projects, a skills toolkit and an education timeline, and find contact links. It has a poster-style hero with a large name headline and a cut-out portrait on a mint disc, with deep green and saffron accents, smooth scroll animations, and a pinned scroll-driven film in which coloured shapes become a letter N, a pattern, code and a web page.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
@@ -38,6 +38,7 @@
   </nav>
 
   <main id="main">
+    <canvas class="terrain terrain-hero" aria-hidden="true"></canvas>
     <header class="hero" id="home">
       <div class="hero-top">
         <p class="availability"><span class="availability-dot" aria-hidden="true"></span>Open to internships &amp; junior roles</p>
@@ -81,6 +82,11 @@
       </div>
     </section>
 
+    <div class="film">
+      <canvas class="film-canvas" aria-hidden="true"></canvas>
+      <p class="sr-only">I think in shapes. I write in code. I build for people.</p>
+    </div>
+
     <section class="section work-section" id="work" aria-labelledby="work-title">
       <div class="section-heading">
         <h2 id="work-title">Selected work</h2>
@@ -90,6 +96,7 @@
         <article class="project-card project-zoviq">
           <a class="project-visual zoviq-visual" href="https://github.com/nafeelahd/zoviq" target="_blank" rel="noopener noreferrer">
             <span class="zoviq-glow" aria-hidden="true"></span>
+            <span class="zoviq-code" aria-hidden="true"></span>
             <span class="zoviq-mark" aria-hidden="true">z<span>.</span></span>
             <span class="visual-cta">View repository<span class="sr-only"> for Zoviq on GitHub (opens in a new tab)</span></span>
           </a>
@@ -101,8 +108,10 @@
         </article>
         <article class="project-card project-brand">
           <div class="project-visual brand-visual" aria-hidden="true">
-            <span class="brand-orbit brand-orbit-one"></span>
-            <span class="brand-orbit brand-orbit-two"></span>
+            <svg class="brand-orbits" viewBox="-100 -100 200 200" focusable="false">
+              <g class="brand-orbit"><g transform="rotate(-35)"><ellipse rx="62" ry="28.5"/><circle class="brand-moon" r="3.2"/></g></g>
+              <g class="brand-orbit brand-orbit-two"><g transform="rotate(30)"><ellipse rx="84" ry="33.6"/><circle class="brand-moon brand-moon-two" r="2.4"/></g></g>
+            </svg>
             <span class="brand-word">uni<br>fixz<sup>®</sup></span>
           </div>
           <div class="project-info">
@@ -144,6 +153,7 @@
 
     <section class="contact-section" id="contact" aria-labelledby="contact-title">
       <div class="contact-inner">
+        <canvas class="terrain terrain-contact" aria-hidden="true"></canvas>
         <h2 id="contact-title">Have a good one in mind?</h2>
         <p>I’m open to internships and junior roles. Let’s make something thoughtful.</p>
         <a class="contact-email" href="mailto:nafeel18ahd@gmail.com">nafeel18ahd@gmail.com</a>
@@ -158,8 +168,11 @@
 
   <footer class="site-footer">
     <span>© 2026 Nafeel Ahamed</span>
+    <button class="motion-toggle" type="button" hidden>Pause motion</button>
     <a href="#home">Back to top</a>
   </footer>
   <script src="script.js"></script>
+  <script src="motion.js"></script>
+  <script src="film.js"></script>
 </body>
 </html>

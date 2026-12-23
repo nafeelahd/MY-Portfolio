@@ -115,9 +115,10 @@
   var siblingIndex = function (el) { return Array.prototype.indexOf.call(el.parentNode.children, el); };
 
   mark(".section-heading h2, .contact-inner h2", "reveal-heading");
-  mark(".section-intro, .about-intro, .about-columns p, .about-note, .project-info, .contact-inner > p, .contact-email, .contact-links", "reveal", function (el) {
+  mark(".section-intro, .about-columns p, .about-note, .project-info, .contact-inner > p, .contact-email, .contact-links", "reveal", function (el) {
     return el.matches(".about-columns p") ? siblingIndex(el) + 1 : 1;
   });
+  document.querySelectorAll(".skill-row li").forEach(function (el) { el.style.setProperty("--i", siblingIndex(el)); });
   mark(".project-visual", "reveal-image");
   mark(".skill-row, .timeline li", "reveal", siblingIndex);
   mark(".skill-row, .timeline li, .about-note, .hero-facts > div", "draw-line", siblingIndex);
